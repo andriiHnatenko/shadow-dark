@@ -6,4 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ShadowDark.Persistence\ShadowDark.Persistence.csproj" />
+  </ItemGroup>
+
 </Project>
