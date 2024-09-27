@@ -5,14 +5,18 @@ VisualStudioVersion = 17.11.35312.102
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShadowDark.Api", "ShadowDark.Api\ShadowDark.Api.csproj", "{88811A58-408C-40C1-BCB1-342924732392}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShadowDark.Core", "ShadowDark.Core\ShadowDark.Core.csproj", "{92DDB1A6-D8A1-43E6-BBB7-6E7BBA5D8ADF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShadowDark.Core", "ShadowDark.Core\ShadowDark.Core.csproj", "{92DDB1A6-D8A1-43E6-BBB7-6E7BBA5D8ADF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShadowDark.Persistence", "ShadowDark.Persistence\ShadowDark.Persistence.csproj", "{3E4F005C-C2BC-4F1D-824C-6B57B809D3B7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ShadowDark.Persistence", "ShadowDark.Persistence\ShadowDark.Persistence.csproj", "{3E4F005C-C2BC-4F1D-824C-6B57B809D3B7}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{9449527C-031E-4ACC-B01C-A94B20D3F945}"
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
+		docker-compose.yml = docker-compose.yml
+		README.md = README.md
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShadowDark.DataMigrator", "ShadowDark.DataMigrator\ShadowDark.DataMigrator.csproj", "{D6290791-52F7-4D4C-87BE-87C6CBC60A83}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -32,6 +36,10 @@ Global
 		{3E4F005C-C2BC-4F1D-824C-6B57B809D3B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3E4F005C-C2BC-4F1D-824C-6B57B809D3B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3E4F005C-C2BC-4F1D-824C-6B57B809D3B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6290791-52F7-4D4C-87BE-87C6CBC60A83}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6290791-52F7-4D4C-87BE-87C6CBC60A83}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6290791-52F7-4D4C-87BE-87C6CBC60A83}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6290791-52F7-4D4C-87BE-87C6CBC60A83}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

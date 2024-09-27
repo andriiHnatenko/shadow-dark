@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models.Items;
 
-internal class Weapon : Item
+public class Weapon : Item
 {
     public WeaponType Type { get; set; } = new();
 
@@ -12,7 +12,7 @@ internal class Weapon : Item
     public ICollection<Property> Properties { get; set; } = Array.Empty<Property>();
 }
 
-internal class WeaponType
+public class WeaponType
 {
     public bool Melee { get; set; }
 

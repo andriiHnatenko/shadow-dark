@@ -1,6 +1,27 @@
+using ShadowDark.Core;
+using ShadowDark.Core.Domain.Models;
+using ShadowDark.Core.Domain.Models.Items;
+using ShadowDark.Persistence;
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+
+builder.Services
+    .AddOptions<MongoDbOptions>()
+    .BindConfiguration("MongoDb");
+
+builder.Services.AddScoped<IDataProvider<Item>, MongoDbDataProvider<Item>>(); 
+builder.Services.AddScoped<IDataProvider<Language>, MongoDbDataProvider<Language>>(); 
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.MapControllers();
 
 app.Run();

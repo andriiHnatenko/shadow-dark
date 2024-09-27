@@ -1,0 +1,40 @@
+services:
+  data-migrator:
+    build:
+      context: .
+      dockerfile: ./Shadowdark.DataMigrator/Dockerfile
+    container_name: shadowdark-data-migrator
+    depends_on:
+      - mongo
+    environment:
+      - MongoDb__DefaultConnection=mongodb://mongo:27017
+      - MongoDb__DatabaseName=shadow-dark
+
+  api:
+    build:
+      context: .
+      dockerfile: ./Shadowdark.Api/Dockerfile
+    container_name: shadowdark-api
+    ports:
+      - "5001:8080"
+    depends_on:
+      mongo:
+        condition: service_started
+      data-migrator:
+        condition: service_completed_successfully
+      
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - MongoDb__DefaultConnection=mongodb://mongo:27017
+      - MongoDb__DatabaseName=shadow-dark
+
+  mongo:
+    image: mongo:7.0
+    container_name: shadowdark-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

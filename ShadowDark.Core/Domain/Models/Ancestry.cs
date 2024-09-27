@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models;
 
-internal class Ancestry
+public class Ancestry
 {
     public Guid Id { get; set; }
 

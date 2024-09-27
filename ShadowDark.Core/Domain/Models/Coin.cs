@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models;
 
-internal enum Coin
+public enum Coin
 {
     None,
     Cooper,
