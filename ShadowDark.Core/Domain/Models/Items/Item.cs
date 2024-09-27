@@ -12,5 +12,5 @@ internal class Item
 
     public int Slots { get; set; }
 
-    public int Quantity { get; set; }
+    public int QuantityPerSlot { get; set; }
 }
