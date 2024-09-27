@@ -42,7 +42,7 @@ public class MigrationWorker(IOptions<MongoDbOptions> mongoDbOptions)
         var client = new MongoClient(mongoDbOptions.Value.DefaultConnection);
         var database = client.GetDatabase(mongoDbOptions.Value.DatabaseName);
 
-        //TODO: create data dumps and organize it
         await LanguageDataDamp.InsertDataAsync(database, cancellationToken);
+        await RaceDataDamp.InsertDataAsync(database, cancellationToken);
     }
 }
