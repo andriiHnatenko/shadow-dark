@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models;
 
-internal class Spell
+public class Spell
 {
     public Guid Id { get; set; }
 
@@ -16,7 +16,7 @@ internal class Spell
     public required string Description {  get; set; }
 }
 
-internal enum SpellTier
+public enum SpellTier
 {
     First = 1,
     Second,

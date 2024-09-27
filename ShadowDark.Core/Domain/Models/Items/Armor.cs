@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models.Items;
 
-internal class Armor : Item
+public class Armor : Item
 {
     public int ArmourClass { get; set; }
 

@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models;
 
-internal class Language
+public class Language
 {
     public Guid Id { get; set; }
 

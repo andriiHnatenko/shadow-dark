@@ -1,6 +1,6 @@
 ﻿namespace ShadowDark.Core.Domain.Models.Items;
 
-internal class Item
+public class Item
 {
     public Guid Id { get; set; }
 
