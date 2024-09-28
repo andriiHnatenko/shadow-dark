@@ -2,13 +2,15 @@
 
 public class Ancestry
 {
-    public Guid Id { get; set; }
+    public required Guid Id { get; init; }
 
-    public required string Name { get; set; }
+    public required string Name { get; init; }
 
-    public required string Description { get; set; }
+    public required string Description { get; init; }
 
-    public ICollection<Language> Languages { get; set; } = Array.Empty<Language>();
+    public required Guid[] LanguageIds { get; init; }
 
-    public required string AncestryAbility { get; set; }
+    public required int AdditionalLanguageCount { get; init; }
+
+    public required Dictionary<string, string> Properties { get; init; }
 }

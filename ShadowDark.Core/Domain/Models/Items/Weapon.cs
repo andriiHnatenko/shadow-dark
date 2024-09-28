@@ -7,7 +7,7 @@ public class Weapon : Item
     public Range Range { get; set; } = new();
 
     // TODO: Reconsider implementation.
-    public object Dammage { get; set;}
+    public object Damage { get; set;}
 
     public ICollection<Property> Properties { get; set; } = Array.Empty<Property>();
 }

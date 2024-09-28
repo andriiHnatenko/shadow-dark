@@ -25,7 +25,7 @@ public class MongoDbDataProvider<TModel> : IDataProvider<TModel> where TModel : 
         return await collection.Find(filter).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<ICollection<TModel>> GetAsync(int take, int skip, Expression<Func<TModel, bool>>? condition = null, CancellationToken cancellationToken = default)
+    public async Task<ICollection<TModel>> GetAsync(int skip, int take, Expression<Func<TModel, bool>>? condition = null, CancellationToken cancellationToken = default)
     {
         if (condition is null)
         {

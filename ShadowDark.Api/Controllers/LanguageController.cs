@@ -10,10 +10,10 @@ public class LanguageController(IDataProvider<Language> languageProvider) : Cont
 {
     [HttpGet]
     public async Task<IActionResult> GetLanguages(
-        [FromQuery] int take = 10,
-        [FromQuery] int skip = 0)
+        [FromQuery] int skip = 0,
+        [FromQuery] int take = 10)
     {
-        var languages = await languageProvider.GetAsync(take, skip, cancellationToken: HttpContext.RequestAborted);
+        var languages = await languageProvider.GetAsync(skip, take, cancellationToken: HttpContext.RequestAborted);
 
         return Ok(languages);
     }
