@@ -44,5 +44,7 @@ public class MigrationWorker(IOptions<MongoDbOptions> mongoDbOptions)
 
         await LanguageDataDamp.InsertDataAsync(database, cancellationToken);
         await RaceDataDamp.InsertDataAsync(database, cancellationToken);
+        await ItemPropertyDataDamp.InsertDataAsync(database, cancellationToken);
+        await WeaponDataDamp.InsertDataAsync(database, cancellationToken);
     }
 }

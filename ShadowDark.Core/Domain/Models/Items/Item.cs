@@ -6,7 +6,7 @@ public class Item
 
     public required string Name { get; set; }
 
-    public float Cost { get; set; }
+    public int Cost { get; set; }
 
     public Coin CostType { get; set; }
 

@@ -28,6 +28,9 @@ builder.Services
 builder.Services.AddScoped<IDataProvider<Item>, MongoDbDataProvider<Item>>(); 
 builder.Services.AddScoped<IDataProvider<Language>, MongoDbDataProvider<Language>>(); 
 builder.Services.AddScoped<IDataProvider<Ancestry>, MongoDbDataProvider<Ancestry>>(); 
+builder.Services.AddScoped<IDataProvider<Weapon>, MongoDbDataProvider<Weapon>>(); 
+builder.Services.AddScoped<IDataProvider<Armor>, MongoDbDataProvider<Armor>>(); 
+builder.Services.AddScoped<IDataProvider<Class>, MongoDbDataProvider<Class>>(); 
 
 var app = builder.Build();
 
