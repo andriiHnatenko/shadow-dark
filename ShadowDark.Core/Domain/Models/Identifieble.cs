@@ -1,4 +1,4 @@
-﻿namespace ShadowDark.Core.Domain.Models.Abstact;
+﻿namespace ShadowDark.Core.Domain.Models;
 
 public abstract class Identifieble
 {
