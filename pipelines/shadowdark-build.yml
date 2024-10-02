@@ -24,4 +24,4 @@ steps:
     solution: '$(solution)'
     platform: '$(build_platform)'
     configuration: '$(build_configuration)'
-    logProjectEvents: true    
+    logProjectEvents: true
