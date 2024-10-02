@@ -14,7 +14,6 @@ variables:
   build_platform: "ANY CPU"
 
 steps:
-- task: NuGetRestore@1
 
 - task: NuGetCommand@2
   inputs:
