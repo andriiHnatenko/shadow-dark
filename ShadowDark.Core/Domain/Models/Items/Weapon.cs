@@ -6,15 +6,36 @@ public class Weapon : Item
 
     public Range Range { get; set; } = new();
 
-    // TODO: Reconsider implementation.
-    public object Damage { get; set;}
+    public WeaponDamage Damage { get; set; } = new();
 
-    public ICollection<Property> Properties { get; set; } = Array.Empty<Property>();
+    public ICollection<WeaponProperty> Properties { get; set; } = [];
 }
 
 public class WeaponType
 {
-    public bool Melee { get; set; }
+    public bool Melee { get; set; } = false;
 
-    public bool Ranged { get; set; }
+    public bool Ranged { get; set; } = false;
+
+    public static WeaponType MeleeWeapon => new() { Melee = true };
+    public static WeaponType RangeWeapon => new() { Ranged = true };
+    public static WeaponType UniversalWeapon => new() { Melee = true, Ranged = true };
+}
+
+public class WeaponProperty
+{
+    public Guid Id { get; set; }
+
+    public required string Name { get; set; }
+
+    public required string Description { get; set; }
+}
+
+public class WeaponDamage
+{
+
+    public Dice[] Damage { get; set; } = [];
+
+    public Dice[] VersatileDamage { get; set; } = [];
+
 }

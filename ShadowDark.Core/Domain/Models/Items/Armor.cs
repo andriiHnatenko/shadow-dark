@@ -6,5 +6,16 @@ public class Armor : Item
 
     public bool UseDexterity { get; set; }
 
-    public ICollection<Property> Properties { get; set; } = Array.Empty<Property>();
+    public bool DisStealth {get; set; }
+
+    public ArmorSwim Swim { get; set; } = ArmorSwim.Swim;
+
+    public ICollection<Property> Properties { get; set; } = [];
+}
+
+public enum ArmorSwim
+{
+    Swim,
+    DisSwim,
+    NoSwim
 }

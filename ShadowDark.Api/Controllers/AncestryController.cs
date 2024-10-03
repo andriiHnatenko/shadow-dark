@@ -17,7 +17,7 @@ public class AncestryController(IDataProvider<Ancestry> ancestryProvider) : Cont
         var races = await ancestryProvider.GetAsync(
             skip,
             take,
-            race => race.Name.Contains(keyword), 
+            a => a.Name.Contains(keyword), 
             HttpContext.RequestAborted);
 
         return Ok(races);

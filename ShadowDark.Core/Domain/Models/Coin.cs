@@ -3,7 +3,7 @@
 public enum Coin
 {
     None,
-    Cooper,
+    Copper,
     Silver,
     Gold
 }

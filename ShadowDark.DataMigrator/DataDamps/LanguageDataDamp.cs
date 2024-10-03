@@ -1,78 +1,117 @@
-﻿using MongoDB.Driver;
-using ShadowDark.Core.Domain.Models;
+﻿using ShadowDark.Core.Domain.Models;
+using ShadowDark.DataMigrator.DataDamps.Abstract;
 
 namespace ShadowDark.DataMigrator.DataDamps;
 
-public static class LanguageDataDamp
+public class LanguageDataDamp : BaseDataDamp<Language>
 {
-    public static async Task InsertDataAsync(
-        IMongoDatabase database,
-        CancellationToken cancellationToken)
+    public LanguageDataDamp() :
+        base([Common, Elvish, Dwarvish, Goblin, Giant, Orcish, Reptilian, Sylvan, Thanian, Celestial, Draconic, Diabolic, Primordial])
     {
-        var collectionName = typeof(Language).Name;
-        var collection = database.GetCollection<Language>(collectionName);
-
-        foreach (var language in languages)
-        {
-            var exists = await collection.Find(x => x.Id == language.Id).FirstOrDefaultAsync();
-            if (exists is null)
-            {
-                await collection.InsertOneAsync(language, new InsertOneOptions(), cancellationToken);
-            }
-        }
     }
 
-    public static Guid CommonLanguageId = new("62c25c03-2551-41b0-811e-11784ca72f3f");
-    public static Guid ElvishLanguageId = new("c37e02f3-428c-444a-88f1-df542ba1ff6c");
-    public static Guid DwarvishLanguageId = new("401c9aee-694e-4096-840e-dbbd476da5fc");
-    public static Guid GoblinLanguageId = new("1e1f0bef-efcd-4673-a034-7768750f7cfd");
-    public static Guid DraconicLanguageId = new("3fca8dbc-6a64-48a1-859c-54a1b70d82c4");
-    public static Guid OrcishLanguageId = new("cdb02f2a-91a1-451a-b83e-0929cbe0dbd6");
-    public static Guid SylvanLanguageId = new("cb391ce4-2d32-48e2-b838-441061f0383e");
-
-    private static Language[] languages =
+    public readonly static Language Common = new()
     {
-        new()
-        {
-            Id = CommonLanguageId,
-            Name = "Common",
-            IsRare = false,
-        },
-        new()
-        {
-            Id = ElvishLanguageId,
-            Name = "Elvish",
-            IsRare = false,
-        },
-        new()
-        {
-            Id = DwarvishLanguageId,
-            Name = "Dwarvish",
-            IsRare = false,
-        },
-        new()
-        {
-            Id = GoblinLanguageId,
-            Name = "Goblin",
-            IsRare = false,
-        },
-        new()
-        {
-            Id = DraconicLanguageId,
-            Name = "Draconic",
-            IsRare = true,
-        },
-        new()
-        {
-            Id = OrcishLanguageId,
-            Name = "Orcish",
-            IsRare = false,
-        },
-        new()
-        {
-            Id = SylvanLanguageId,
-            Name = "Sylvan",
-            IsRare = false,
-        }
+        Id = Guid.NewGuid(),
+        Name = "Common",
+        IsRare = false,
+        Description = "Most humanoids"
+    };
+
+    public readonly static Language Elvish = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Elvish",
+        IsRare = false,
+        Description = "Elves"
+    };
+
+    public readonly static Language Dwarvish = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Dwarvish",
+        IsRare = false,
+        Description = "Dwarves"
+    };
+
+    public readonly static Language Goblin = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Goblin",
+        IsRare = false,
+        Description = "Bugbears, goblins, hobgoblins"
+    };
+
+    public readonly static Language Giant = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Giant",
+        IsRare = true,
+        Description = "Giants, ogres, trolls"
+    };
+
+    public readonly static Language Orcish = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Orcish",
+        IsRare = false,
+        Description = "Orcs"
+    };
+
+    public readonly static Language Reptilian = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Reptilian",
+        IsRare = false,
+        Description = "Lizardfolk, viperians"
+    };
+
+    public readonly static Language Sylvan = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Sylvan",
+        IsRare = false,
+        Description = "Centaurs, dryads, faeries"
+    };
+
+    public readonly static Language Thanian = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Thanian",
+        IsRare = false,
+        Description = "Minotaurs, beastmen, manticores"
+    };
+
+    //Rare languages
+    public readonly static Language Celestial = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Celestial",
+        IsRare = true,
+        Description = "Angels"
+    };
+
+    public readonly static Language Draconic = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Draconic",
+        IsRare = true,
+        Description = "Dragons"
+    };
+
+    public readonly static Language Diabolic = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Diabolic",
+        IsRare = true,
+        Description = "Demons, devils"
+    };
+
+    public readonly static Language Primordial = new()
+    {
+        Id = Guid.NewGuid(),
+        Name = "Primordial",
+        IsRare = true,
+        Description = "Elder things, elementals"
     };
 }

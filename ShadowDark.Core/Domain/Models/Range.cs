@@ -1,10 +1,14 @@
 ﻿namespace ShadowDark.Core.Domain.Models;
 
-public class Range
+public record Range
 {
-    public bool Near { get; set; }
+    public bool Near { get; set; } = false;
 
-    public bool Close { get; set; }
+    public bool Close { get; set; } = false;
 
-    public bool Far { get; set; }
+    public bool Far { get; set; } = false;
+
+    public static Range CloseRange => new() { Close = true };
+    public static Range NearRange => new() { Near = true };
+    public static Range FarRange => new() { Far = true };
 }

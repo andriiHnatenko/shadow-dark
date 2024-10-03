@@ -1,4 +1,4 @@
-﻿namespace ShadowDark.Core.Domain.Models;
+﻿namespace ShadowDark.Core.Domain.Models.Spells;
 
 public class Spell
 {
@@ -8,19 +8,19 @@ public class Spell
 
     public SpellTier Tier { get; set; }
 
+    public SpellType Type { get; set; }
+
     // TODO: Reconsider. Can be 1 round, dice roll, instant or concentration.
-    public string Duration { get; set; }
+    public required string Duration { get; set; }
 
     public Range Range { get; set; } = new();
 
-    public required string Description {  get; set; }
+    public required string Description { get; set; }
 }
 
-public enum SpellTier
+public enum SpellType
 {
-    First = 1,
-    Second,
-    Third,
-    Forth,
-    Fifth
+    Wizard,
+    Priest,
+    Witch
 }

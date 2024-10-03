@@ -6,11 +6,13 @@ public class Item
 
     public required string Name { get; set; }
 
-    public float Cost { get; set; }
+    public int Cost { get; set; }
 
     public Coin CostType { get; set; }
 
     public int Slots { get; set; }
 
     public int QuantityPerSlot { get; set; }
+
+    public int FreeSlotAmount { get; set; } = 0;
 }

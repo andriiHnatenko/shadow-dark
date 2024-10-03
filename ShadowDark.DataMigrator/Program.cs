@@ -1,5 +1,9 @@
 ﻿using Microsoft.Extensions.Options;
 using MongoDB.Driver;
+using ShadowDark.Core.Domain.Models;
+using ShadowDark.Core.Domain.Models.Creatures;
+using ShadowDark.Core.Domain.Models.Items;
+using ShadowDark.Core.Domain.Models.Spells;
 using ShadowDark.DataMigrator.DataDamps;
 using ShadowDark.Persistence;
 
@@ -41,8 +45,30 @@ public class MigrationWorker(IOptions<MongoDbOptions> mongoDbOptions)
     {
         var client = new MongoClient(mongoDbOptions.Value.DefaultConnection);
         var database = client.GetDatabase(mongoDbOptions.Value.DatabaseName);
+        
+        await database.DropCollectionAsync(nameof(Language));
+        await database.DropCollectionAsync(nameof(Ancestry));
+        await database.DropCollectionAsync(nameof(WeaponProperty));
+        await database.DropCollectionAsync(nameof(Weapon));
+        await database.DropCollectionAsync(nameof(Armor));
+        await database.DropCollectionAsync("Shield");
+        await database.DropCollectionAsync(nameof(Item));
+        await database.DropCollectionAsync(nameof(Class));
+        await database.DropCollectionAsync(nameof(Mount));
+        await database.DropCollectionAsync(nameof(Monster));
+        await database.DropCollectionAsync(nameof(Title));
+        await database.DropCollectionAsync(nameof(Spell));
 
-        await LanguageDataDamp.InsertDataAsync(database, cancellationToken);
-        await RaceDataDamp.InsertDataAsync(database, cancellationToken);
+        await new LanguageDataDamp().InsertDataAsync(database, cancellationToken);
+        await new AncestryDataDamp().InsertDataAsync(database, cancellationToken);
+        await new WeaponPropertyDataDamp().InsertDataAsync(database, cancellationToken);
+        await new WeaponDataDamp().InsertDataAsync(database, cancellationToken);
+        await new ArmorDataDamp().InsertDataAsync(database, cancellationToken);
+        await new ItemDataDamp().InsertDataAsync(database, cancellationToken);
+        await new ClassDataDamp().InsertDataAsync(database, cancellationToken);
+        await new MountDataDump().InsertDataAsync(database, cancellationToken);
+        await new MonsterDataDamp().InsertDataAsync(database, cancellationToken);
+        await new TitleDataDamp().InsertDataAsync(database, cancellationToken);
+        await new SpellsDataDamp().InsertDataAsync(database, cancellationToken);
     }
 }

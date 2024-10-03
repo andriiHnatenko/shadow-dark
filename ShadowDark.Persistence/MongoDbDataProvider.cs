@@ -7,8 +7,8 @@ namespace ShadowDark.Persistence;
 
 public class MongoDbDataProvider<TModel> : IDataProvider<TModel> where TModel : class
 {
-    private readonly IMongoDatabase database;
-    private readonly IMongoCollection<TModel> collection;
+    protected readonly IMongoDatabase database;
+    protected readonly IMongoCollection<TModel> collection;
 
     public MongoDbDataProvider(IOptions<MongoDbOptions> options)
     {
@@ -18,14 +18,14 @@ public class MongoDbDataProvider<TModel> : IDataProvider<TModel> where TModel : 
         this.collection = database.GetCollection<TModel>(collectionName);
     }
 
-    public async Task<TModel> GetAsync(Guid id, CancellationToken cancellationToken = default)
+    public virtual async Task<TModel> GetAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var filter = Builders<TModel>.Filter.Eq("Id", id);
 
         return await collection.Find(filter).FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<ICollection<TModel>> GetAsync(int skip, int take, Expression<Func<TModel, bool>>? condition = null, CancellationToken cancellationToken = default)
+    public virtual async Task<ICollection<TModel>> GetAsync(int skip, int take, Expression<Func<TModel, bool>>? condition = null, CancellationToken cancellationToken = default)
     {
         if (condition is null)
         {

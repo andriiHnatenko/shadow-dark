@@ -16,7 +16,7 @@ services:
       dockerfile: ./Shadowdark.Api/Dockerfile
     container_name: shadowdark-api
     ports:
-      - "5001:8080"
+      - "5001:80"
     depends_on:
       mongo:
         condition: service_started

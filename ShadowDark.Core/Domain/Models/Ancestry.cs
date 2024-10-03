@@ -8,7 +8,7 @@ public class Ancestry
 
     public required string Description { get; init; }
 
-    public required Guid[] LanguageIds { get; init; }
+    public required ICollection<Language> Languages { get; init; }
 
     public required int AdditionalLanguageCount { get; init; }
 

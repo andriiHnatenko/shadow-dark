@@ -7,4 +7,6 @@ public class Language
     public required string Name { get; set; }
 
     public bool IsRare { get; set; }
+
+    public required string Description { get; set; }
 }

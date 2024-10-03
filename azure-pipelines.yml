@@ -1,0 +1,45 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  BUILD_CONFIGURATION: 'Release'
+  DOCKER_IMAGE_NAME: 'lubertmiliutin/shadowiki'
+  DOCKER_IMAGE_TAG: '$(Build.BuildId)'
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: 'sdk'
+    version: '8.0.100'
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+- script: dotnet restore
+  displayName: 'Restore Dependencies'
+
+- script: dotnet build --configuration Release --no-restore
+  displayName: 'Build Solution'
+
+- script: dotnet publish --configuration Release --output $(Build.ArtifactStagingDirectory)
+  displayName: 'Publish Solution'
+
+- task: Docker@2
+  inputs:
+    containerRegistry: 'DockerHubConnection'
+    repository: $(DOCKER_IMAGE_NAME)
+    command: 'buildAndPush'
+    Dockerfile: '$(System.DefaultWorkingDirectory)/ShadowDark.Api/Dockerfile'
+    buildContext: ./
+    tags: |
+      $(Build.BuildId)
+
+- task: AzureWebAppContainer@1
+  inputs:
+    azureSubscription: 'sub-1 (3a84aa63-8a23-49f9-baa6-a824c9f906f9)'
+    appName: 'be-app-1'
+    containers: |
+      $(DOCKER_IMAGE_NAME):$(DOCKER_IMAGE_TAG)
