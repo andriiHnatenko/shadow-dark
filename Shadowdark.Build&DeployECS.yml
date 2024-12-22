@@ -1,0 +1,53 @@
+trigger:
+  branches:
+    include:
+      - main
+
+variables:
+  BUILD_CONFIGURATION: 'Release'
+  ECR_REPOSITORY: 'shadowdark/shadowdark.api'
+  DOCKER_IMAGE_TAG: '$(Build.BuildId)'
+  ECR_IMAGE_TAG: 'shadowdark.api.$(DOCKER_IMAGE_TAG)'
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UseDotNet@2
+  displayName: 'Install .Net SDK'
+  inputs:
+    packageType: 'sdk'
+    version: '8.0.100'
+    installationPath: $(Agent.ToolsDirectory)/dotnet
+
+- script: dotnet restore
+  displayName: 'Restore Dependencies'
+
+- script: dotnet build --configuration $(BUILD_CONFIGURATION) --no-restore
+  displayName: 'Build Solution'
+
+- script: dotnet publish --configuration $(BUILD_CONFIGURATION) --output $(Build.ArtifactStagingDirectory)
+  displayName: 'Publish Solution'
+
+- task: Docker@2
+  displayName: 'Build Docker Image'
+  inputs:
+    repository: '$(ECR_REPOSITORY)'
+    command: 'build'
+    dockerfile: '$(System.DefaultWorkingDirectory)/ShadowDark.Api/Dockerfile'
+    buildContext: ./
+    tags: '$(DOCKER_IMAGE_TAG)'
+
+- task: ECRPushImage@1
+  displayName: 'Push Docker Image to Amazon ECR'
+  inputs:
+    awsCredentials: 'Aws Connection'
+    regionName: 'eu-central-1'
+    imageSource: 'imagename'
+    sourceImageName: '$(ECR_REPOSITORY)'
+    sourceImageTag: '$(DOCKER_IMAGE_TAG)'
+    repositoryName: '$(ECR_REPOSITORY)'
+    pushTag: '$(ECR_IMAGE_TAG)'
+    removeDockerImage: true
+    logRequest: true
+    logResponse: true
