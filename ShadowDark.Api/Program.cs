@@ -32,7 +32,7 @@ builder.Services
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-
+builder.Services.AddHealthChecks();
 
 builder.Services
     .AddOptions<MongoDbOptions>()
@@ -56,7 +56,7 @@ app.UseCors("AllowAll");
 
 app.UseSwagger();
 app.UseSwaggerUI();
-
+app.MapHealthChecks("/health");
 app.MapControllers();
 
 
